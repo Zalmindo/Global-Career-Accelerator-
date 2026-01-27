@@ -1,0 +1,255 @@
+/* =====================
+   THEME VARIABLES
+   ===================== */
+:root {
+  --bg: #f6fbff;
+  --section-bg: #ffffff;
+  --primary: #2b6cb0;
+  --accent: #8dd3c7;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(16,24,40,0.08);
+}
+
+/* =====================
+   GLOBAL STYLES
+   ===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(180deg, rgba(43,108,176,0.15) 20%, rgba(43,108,176,0.05) 55%, var(--bg) 70%, var(--bg) 100%);
+  color: #0f172a;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+strong {
+  color: var(--primary);
+}
+
+/* =====================
+   LAYOUT CONTAINER
+   ===================== */
+.container {
+  width: min(1100px, 94%);
+  margin: 32px auto;
+}
+
+/* =====================
+   HERO SECTION
+   ===================== */
+.hero {
+  text-align: center;
+  padding: 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+/* Profile image */
+.profile-img {
+  width: 150px;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(43, 108, 176, 0.2);
+}
+
+.name {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0;
+}
+
+.subtitle {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.hint {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.scroll-indicator {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* =====================
+   SECTION STYLES
+   ===================== */
+section {
+  background: var(--section-bg);
+  padding: 26px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+  text-align: center;
+}
+
+.lead {
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =====================
+   ABOUT + SKILLS
+   ===================== */
+.about-skill {
+  display: grid;
+  gap: 20px;
+}
+
+.skills-title {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+/* Skills row */
+.skills-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #f9fbff;
+  box-shadow: 0 6px 16px rgba(16,24,40,0.06);
+  font-size: 0.6rem;
+  text-align: center;
+}
+
+/* First three skills (HTML, CSS, JS) - smaller row */
+.skill:nth-child(-n+3) {
+  flex: 0 1 calc(28% - 10px);
+}
+
+/* Remaining skills (Python, Java, MySQL) - larger row */
+.skill:nth-child(n+4) {
+  flex: 0 1 calc(33.333% - 10px);
+}
+
+.skill .icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.skill-name {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 2rem;
+}
+
+/* Skill colors */
+.skill.html .icon { background: #e34f26; }
+.skill.css .icon { background: #2965f1; }
+.skill.js .icon { background: #f7df1e; color: #111; }
+.skill.python .icon { background: #3776ab; }
+.skill.java .icon { background: #d9480f; }
+.skill.mysql .icon { background: #00758f; }
+
+/* =====================
+   PROJECTS
+   ===================== */
+.projects-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  flex: 1 1 300px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(16,24,40,0.12);
+}
+
+.btn-outline {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =====================
+   CONTACT
+   ===================== */
+.contact-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f9fbff;
+  box-shadow: 0 6px 16px rgba(16,24,40,0.06);
+}
+
+.platform-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 700;
+}
+
+.icon-email { background: #2b6cb0; }
+.icon-linkedin { background: #0077b5; }
+.icon-github { background: #111827; }
+
+/* =====================
+   FOOTER
+   ===================== */
+footer {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 20px;
+}
